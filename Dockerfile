@@ -71,7 +71,8 @@ COPY --from=frontend /app/public/build ./public/build
 # ── Laravel bootstrap ─────────────────────────────────────────────────────────
 RUN php artisan config:clear \
  && php artisan route:clear \
- && php artisan view:clear
+ && php artisan view:clear \
+ && php artisan event:clear
 
 # Storage & cache permissions
 RUN mkdir -p storage/framework/{cache,sessions,views} \
