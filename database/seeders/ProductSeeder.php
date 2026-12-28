@@ -445,7 +445,7 @@ class ProductSeeder extends Seeder
     private function createVariants(Product $product, array $data): void
     {
         foreach ($data['variants'] as $position => $variant) {
-            $variantStock = $data['stock'] === 0 ? 0 : fake()->numberBetween(3, 40);
+            $variantStock = $data['stock'] === 0 ? 0 : rand(3, 40);
 
             $product->variants()->create([
                 'attribute' => $data['variant_attribute'],

@@ -7,10 +7,11 @@ echo "==> DB_CONNECTION is: $DB_CONNECTION"
 echo "==> Running migrations..."
 php artisan migrate --force
 
-echo "==> Seeding categories and products (safe: updateOrCreate)..."
+echo "==> Seeding core data (categories, products, banners, admin)..."
 php artisan db:seed --class=CategorySeeder --force
 php artisan db:seed --class=ProductSeeder --force
 php artisan db:seed --class=BannerSeeder --force
+php artisan db:seed --class=CouponSeeder --force
 php artisan db:seed --class=AdminSeeder --force
 
 echo "==> Caching config & routes..."
