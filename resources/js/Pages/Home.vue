@@ -71,12 +71,12 @@ onMounted(() => {
     if (reduced) return;
 
     ctx = gsap.context(() => {
-        // ── Hero text entrance ──────────────────────────────────────────────
-        gsap.timeline({ defaults: { ease: 'power3.out' } })
-            .from(heroEyebrow.value, { y: 20, opacity: 0, duration: 0.7 })
-            .from(heroTitle.value,   { y: 40, opacity: 0, duration: 0.8 }, '-=0.4')
-            .from(heroBody.value,    { y: 24, opacity: 0, duration: 0.7 }, '-=0.5')
-            .from(heroCta.value,     { y: 16, opacity: 0, duration: 0.6 }, '-=0.4');
+        // ── Hero text entrance — only if refs exist ─────────────────────────
+        const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+        if (heroEyebrow.value) tl.from(heroEyebrow.value, { y: 20, opacity: 0, duration: 0.7 });
+        if (heroTitle.value)   tl.from(heroTitle.value,   { y: 40, opacity: 0, duration: 0.8 }, '-=0.4');
+        if (heroBody.value)    tl.from(heroBody.value,    { y: 24, opacity: 0, duration: 0.7 }, '-=0.5');
+        if (heroCta.value)     tl.from(heroCta.value,     { y: 16, opacity: 0, duration: 0.6 }, '-=0.4');
 
         // ── Background parallax ─────────────────────────────────────────────
         if (heroImage.value) {
