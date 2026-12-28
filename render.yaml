@@ -24,26 +24,6 @@ services:
         value: error
       - key: DB_CONNECTION
         value: pgsql
-      - key: DB_HOST
-        fromDatabase:
-          name: auren-db
-          property: host
-      - key: DB_PORT
-        fromDatabase:
-          name: auren-db
-          property: port
-      - key: DB_DATABASE
-        fromDatabase:
-          name: auren-db
-          property: database
-      - key: DB_USERNAME
-        fromDatabase:
-          name: auren-db
-          property: user
-      - key: DB_PASSWORD
-        fromDatabase:
-          name: auren-db
-          property: password
       - key: DB_SSLMODE
         value: require
       - key: CACHE_STORE
@@ -63,20 +43,5 @@ services:
         sync: false
       - key: MAIL_MAILER
         sync: false
-      - key: MAIL_HOST
-        sync: false
-      - key: MAIL_PORT
-        sync: false
-      - key: MAIL_USERNAME
-        sync: false
-      - key: MAIL_PASSWORD
-        sync: false
       - key: MAIL_FROM_ADDRESS
         sync: false
-
-databases:
-  - name: auren-db
-    plan: free
-    databaseName: auren
-    user: auren
-    postgresMajorVersion: 16
