@@ -30,12 +30,15 @@ RUN apk add --no-cache \
     zip \
     libzip-dev \
     icu-dev \
+    postgresql-dev \
     supervisor
 
 # PHP extensions
 RUN docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
  && docker-php-ext-install -j$(nproc) \
         pdo_mysql \
+        pdo_pgsql \
+        pgsql \
         mbstring \
         exif \
         pcntl \

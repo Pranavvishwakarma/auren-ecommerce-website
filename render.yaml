@@ -23,7 +23,7 @@ services:
       - key: LOG_LEVEL
         value: error
       - key: DB_CONNECTION
-        value: mysql
+        value: pgsql
       - key: DB_HOST
         fromDatabase:
           name: auren-db
@@ -44,6 +44,8 @@ services:
         fromDatabase:
           name: auren-db
           property: password
+      - key: DB_SSLMODE
+        value: require
       - key: CACHE_STORE
         value: database
       - key: SESSION_DRIVER
@@ -77,3 +79,4 @@ databases:
     plan: free
     databaseName: auren
     user: auren
+    postgresMajorVersion: 16
