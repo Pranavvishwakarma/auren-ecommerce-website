@@ -63,6 +63,8 @@ RUN composer install \
     --prefer-dist
 
 # ── Application source ────────────────────────────────────────────────────────
+# Cache bust: force re-copy on every deploy
+ARG CACHE_BUST=1
 COPY . .
 
 # Copy pre-built frontend assets from stage 1
